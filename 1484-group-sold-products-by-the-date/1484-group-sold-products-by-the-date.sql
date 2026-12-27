@@ -2,23 +2,12 @@
 
 select 
 sell_Date,
-count(sell_Date)
+count(distinct product)
 as num_sold,
  group_concat(distinct product order by product separator ',') as products
 
 from 
 
-(
+activities
 
-select
-distinct 
-sell_date,
-product
-
-from activities
-
-)
-
-as t1
-
-group by sell_Date
+group by sell_date
