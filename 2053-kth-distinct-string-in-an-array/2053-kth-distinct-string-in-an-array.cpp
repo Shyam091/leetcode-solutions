@@ -11,10 +11,7 @@ public:
         }
 
         for (string s : arr) {
-            if (freq[s] == 1) {
-                k--;
-            }
-            if (freq[s] == 1 && k == 0) {
+            if (freq[s] == 1 && --k == 0) {
                 return s;
             }
 
